@@ -5,11 +5,42 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Novo site</title>
 <style>
-  html,body{height:100%;margin:0;background:#0b1c2c;overflow:hidden}
-  video{position:fixed;inset:0;width:100%;height:100%;object-fit:cover}
+:root{
+  --panel:rgba(36,40,45,.62);   /* carvão azulado, tirado dos galhos e sombras do vídeo */
+  --edge:rgba(214,213,197,.35); /* creme da neve */
+  --ice:#9fb2d3;                /* azul-gelo das sombras na neve */
+  --cream:#e8e6d8;
+}
+*{box-sizing:border-box}
+html,body{min-height:100%;margin:0}
+body{background:#2b2f33;color:var(--cream);font:14px/1.45 "Segoe UI","Frutiger","Lucida Grande",Tahoma,sans-serif;
+  min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px 14px}
+video{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1}
+
+/* quadro central, onde ficam as informações */
+.panel{width:min(900px,100%);min-height:min(78vh,700px);padding:28px;border-radius:0;
+  background:linear-gradient(180deg,rgba(60,66,74,.62),var(--panel) 35%,rgba(30,34,38,.7));
+  backdrop-filter:blur(8px) saturate(1.1);-webkit-backdrop-filter:blur(8px) saturate(1.1);
+  border:1px solid var(--edge);
+  box-shadow:0 14px 40px rgba(10,14,18,.55),inset 0 1px 0 rgba(255,255,255,.18)}
+
+/* foto de perfil com moldura, no topo do quadro (como no perfil da Steam) */
+.avatar-wrap{position:relative;width:192px;height:192px}
+.avatar{position:absolute;left:16px;top:14px;width:160px;height:160px;box-shadow:0 5px 14px rgba(0,0,0,.45)}
+.avatar img{display:block;width:100%;height:100%;object-fit:cover}
+.frame{position:absolute;inset:0;width:192px;height:192px;image-rendering:pixelated;pointer-events:none}
+
+@media (max-width:600px){.panel{padding:18px}}
 </style>
 </head>
 <body>
   <video src="wallpaper.mp4" poster="poster.jpg" autoplay muted loop playsinline></video>
+
+  <main class="panel">
+    <div class="avatar-wrap">
+      <div class="avatar"><img src="foto.jpg" alt="Foto de perfil"></div>
+      <img class="frame" src="moldura.png" alt="">
+    </div>
+  </main>
 </body>
 </html>
